@@ -1,0 +1,88 @@
+<!--
+  场地管理端 - 仪表盘
+  =====================
+  核心入口：创建游戏、管理进行中的游戏、道具管理、排名查看
+-->
+<view class="container">
+  <!-- 顶部概览 -->
+  <view class="overview-bar">
+    <view class="overview-item">
+      <text class="overview-num">{{activeGames.length}}</text>
+      <text class="overview-label">进行中</text>
+    </view>
+    <view class="overview-item">
+      <text class="overview-num">{{totalGames}}</text>
+      <text class="overview-label">总场次</text>
+    </view>
+    <view class="overview-item">
+      <text class="overview-num">{{totalPlayers}}</text>
+      <text class="overview-label">总玩家</text>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="card">
+    <view class="card-header">快捷操作</view>
+    <view class="quick-actions">
+      <button class="action-btn" bindtap="goCreateGame">
+        <text class="action-icon">➕</text>
+        <text class="action-text">创建新游戏</text>
+      </button>
+      <button class="action-btn" bindtap="goProps">
+        <text class="action-icon">📋</text>
+        <text class="action-text">道具管理</text>
+      </button>
+      <button class="action-btn" bindtap="goRanking">
+        <text class="action-icon">🏆</text>
+        <text class="action-text">积分排名</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 进行中的游戏 -->
+  <view class="card">
+    <view class="card-header flex-between">
+      <text>进行中的游戏</text>
+      <text class="text-sm text-muted">{{activeGames.length}} 场</text>
+    </view>
+
+    <view wx:if="{{activeGames.length === 0}}" class="empty-state">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无进行中的游戏</text>
+      <text class="empty-hint">点击上方"创建新游戏"开始</text>
+    </view>
+
+    <view wx:for="{{activeGames}}" wx:key="_id" class="game-card"
+          bindtap="goGameManage" data-id="{{item._id}}">
+      <view class="game-card-top">
+        <view class="badge badge-{{item.statusBadge.type}}">{{item.statusBadge.text}}</view>
+        <text class="game-mode">{{item.modeLabel}}</text>
+      </view>
+      <view class="game-card-mid">
+        <text class="game-id">#{{item._id.substring(0, 8)}}</text>
+      </view>
+      <view class="game-card-bottom flex-between">
+        <view class="team-scores">
+          <text class="team-red">🔴 {{item.score.red}}</text>
+          <text class="vs-text">VS</text>
+          <text class="team-blue">🔵 {{item.score.blue}}</text>
+        </view>
+        <text class="game-time">{{item.timeLabel}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近结束 -->
+  <view class="card" wx:if="{{recentGames.length > 0}}">
+    <view class="card-header">最近结束</view>
+    <view wx:for="{{recentGames}}" wx:key="_id" class="history-item flex-between">
+      <view>
+        <text class="history-mode">{{item.modeLabel}}</text>
+        <text class="text-sm text-muted ml-10">{{item.endedAtText}}</text>
+      </view>
+      <text class="history-winner {{item.winner === 'red' ? 'text-danger' : 'text-info'}}">
+        {{item.winner === 'draw' ? '平局' : (item.winner === 'red' ? '红方胜' : '蓝方胜')}}
+      </text>
+    </view>
+  </view>
+</view>

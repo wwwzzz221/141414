@@ -1,0 +1,159 @@
+/**
+ * 仪表盘样式
+ */
+
+.overview-bar {
+  display: flex;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  border: 1rpx solid var(--border-color);
+}
+
+.overview-item {
+  flex: 1;
+  text-align: center;
+}
+
+.overview-num {
+  font-size: 52rpx;
+  font-weight: bold;
+  color: var(--primary);
+  display: block;
+}
+
+.overview-label {
+  font-size: 22rpx;
+  color: var(--text-muted);
+  margin-top: 4rpx;
+}
+
+/* 快捷操作 */
+.quick-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-btn {
+  flex: 1;
+  background: var(--bg-input);
+  border: 1rpx solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 30rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.action-icon {
+  font-size: 48rpx;
+}
+
+.action-text {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+/* 游戏卡片 */
+.game-card {
+  background: var(--bg-input);
+  border-radius: var(--radius);
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid var(--border-color);
+}
+
+.game-card:active {
+  border-color: var(--primary);
+}
+
+.game-card-top {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.game-mode {
+  font-size: 26rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.game-card-mid {
+  margin-bottom: 12rpx;
+}
+
+.game-id {
+  font-size: 22rpx;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+.team-scores {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.vs-text {
+  font-size: 22rpx;
+  color: var(--text-muted);
+  font-weight: normal;
+}
+
+.game-time {
+  font-size: 22rpx;
+  color: var(--text-muted);
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 60rpx 0;
+}
+
+.empty-icon {
+  font-size: 72rpx;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: var(--text-muted);
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: var(--text-muted);
+  margin-top: 8rpx;
+}
+
+/* 历史 */
+.history-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-mode {
+  font-size: 26rpx;
+  color: var(--text-primary);
+}
+
+.history-winner {
+  font-size: 26rpx;
+  font-weight: 500;
+}

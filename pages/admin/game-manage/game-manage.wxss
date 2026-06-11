@@ -1,0 +1,109 @@
+/**
+ * 游戏管理页样式
+ */
+
+.game-header {
+  margin-bottom: 20rpx;
+}
+
+.game-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* 炸弹 */
+.bomb-timer {
+  text-align: center;
+  padding: 30rpx 0;
+}
+
+.bomb-actions {
+  margin-top: 20rpx;
+}
+
+.bomb-info {
+  text-align: center;
+  padding: 20rpx 0;
+}
+
+.bomb-info text {
+  color: #b0b0c0;
+  font-size: 26rpx;
+}
+
+/* 复活点 */
+.revive-point {
+  background: #1e2d4a;
+  border-radius: var(--radius);
+  padding: 20rpx;
+  margin-bottom: 12rpx;
+  border: 1rpx solid #3a3a6a;
+}
+
+.point-label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* 游戏控制 */
+.game-controls {
+  margin: 30rpx 0;
+}
+
+.ready-section {
+  text-align: center;
+}
+
+.playing-controls,
+.paused-controls {
+  display: flex;
+}
+
+/* 玩家 */
+.player-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #3a3a6a;
+}
+
+.player-item:last-child {
+  border-bottom: none;
+}
+
+.player-team {
+  font-size: 32rpx;
+}
+
+.player-name {
+  font-size: 28rpx;
+  color: #ffffff;
+}
+
+/* 事件 */
+.event-item {
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid rgba(255,255,255,0.05);
+  display: flex;
+  gap: 16rpx;
+}
+
+.event-time {
+  font-size: 22rpx;
+  white-space: nowrap;
+  font-family: monospace;
+  color: #8a8a9a;
+}
+
+.event-desc {
+  font-size: 24rpx;
+  color: #c0c0d0;
+}
+
+.empty-hint {
+  padding: 30rpx 0;
+}
+
+.empty-hint text {
+  color: #8a8a9a;
+}

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "qr-display": "/components/qr-display/qr-display"
+  },
+  "navigationBarTitleText": "道具管理"
+}

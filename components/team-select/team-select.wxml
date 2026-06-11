@@ -1,0 +1,32 @@
+<!--
+  队伍选择组件
+  ==============
+  属性：
+    teamRed: 红方当前人数
+    teamBlue: 蓝方当前人数
+    selectedTeam: 当前选择的队伍
+    disabled: 是否禁用
+  事件：
+    select: 选择队伍时触发，detail = { team: 'red' | 'blue' }
+-->
+<view class="team-select">
+  <view class="team-option red {{selectedTeam === 'red' ? 'selected' : ''}}"
+        bindtap="onSelect" data-team="red">
+    <view class="team-option-header">
+      <text class="team-option-icon">🔴</text>
+      <text class="team-option-name">红方</text>
+    </view>
+    <text class="team-option-count">{{teamRed}} 人已加入</text>
+    <view class="team-option-check" wx:if="{{selectedTeam === 'red'}}">✓</view>
+  </view>
+
+  <view class="team-option blue {{selectedTeam === 'blue' ? 'selected' : ''}}"
+        bindtap="onSelect" data-team="blue">
+    <view class="team-option-header">
+      <text class="team-option-icon">🔵</text>
+      <text class="team-option-name">蓝方</text>
+    </view>
+    <text class="team-option-count">{{teamBlue}} 人已加入</text>
+    <view class="team-option-check" wx:if="{{selectedTeam === 'blue'}}">✓</view>
+  </view>
+</view>

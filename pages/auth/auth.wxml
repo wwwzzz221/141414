@@ -1,0 +1,87 @@
+<!--
+  登录/角色选择页
+  ==================
+  首次进入时选择身份：场地管理员 或 玩家
+  管理员需输入密码（1103）
+-->
+<view class="auth-page">
+  <!-- 头部装饰 -->
+  <view class="auth-header">
+    <view class="logo-area">
+      <text class="logo-icon">🎯</text>
+      <text class="logo-title">真人CS场地管理</text>
+      <text class="logo-subtitle">BATTLE PROGRAM v3.3</text>
+    </view>
+  </view>
+
+  <!-- 用户信息 -->
+  <view class="user-info" wx:if="{{userInfo}}">
+    <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+    <text class="nickname">{{userInfo.nickName}}</text>
+  </view>
+
+  <!-- 角色选择 -->
+  <view class="role-section" wx:if="{{!showPassword}}">
+    <text class="section-title">选择身份</text>
+    <view class="role-cards">
+      <!-- 管理员 -->
+      <view class="role-card {{userRole === 'admin' ? 'active' : ''}}"
+            bindtap="selectRole" data-role="admin">
+        <text class="role-icon">🖥️</text>
+        <text class="role-name">场地管理端</text>
+        <text class="role-desc">创建游戏 · 管理道具 · 查看排名</text>
+        <view class="role-check" wx:if="{{userRole === 'admin'}}">✓</view>
+      </view>
+
+      <!-- 玩家 -->
+      <view class="role-card {{userRole === 'player' ? 'active' : ''}}"
+            bindtap="selectRole" data-role="player">
+        <text class="role-icon">🔫</text>
+        <text class="role-name">玩家端</text>
+        <text class="role-desc">加入对战 · 扫码操作 · 查看战绩</text>
+        <view class="role-check" wx:if="{{userRole === 'player'}}">✓</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 管理员密码输入 -->
+  <view class="password-section" wx:if="{{showPassword}}">
+    <text class="section-title">🔐 请输入管理员密码</text>
+    <view class="password-box">
+      <input class="input-field password-input {{adminPasswordError ? 'password-error' : ''}}"
+             type="text"
+             password="{{true}}"
+             value="{{adminPassword}}"
+             bindinput="onPasswordInput"
+             placeholder="请输入密码"
+             placeholder-style="color:#6a6a9a;font-size:28rpx"
+             focus="{{true}}"
+             maxlength="6"
+             bindconfirm="submitAdminPassword"/>
+      <text class="password-error-text" wx:if="{{adminPasswordError}}">⚠️ 密码错误，请重试</text>
+    </view>
+    <button class="btn btn-primary btn-lg btn-block mt-30"
+            bindtap="submitAdminPassword">
+      🔓 进入管理端
+    </button>
+    <button class="btn btn-ghost btn-block mt-20"
+            bindtap="selectRole" data-role="">
+      ← 返回选择身份
+    </button>
+  </view>
+
+  <!-- 微信登录 -->
+  <view class="auth-actions" wx:if="{{!showPassword}}">
+    <button class="btn btn-outline btn-block"
+            wx:if="{{!userInfo}}"
+            open-type="getUserInfo"
+            bindgetuserinfo="onGetUserInfo">
+      微信一键登录
+    </button>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>v3.3 · 基于微信云开发</text>
+  </view>
+</view>

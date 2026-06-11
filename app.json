@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/auth/auth",
+    "pages/admin/dashboard/dashboard",
+    "pages/admin/game-create/game-create",
+    "pages/admin/game-manage/game-manage",
+    "pages/admin/props/props",
+    "pages/admin/ranking/ranking",
+    "pages/player/lobby/lobby",
+    "pages/player/game/game",
+    "pages/player/scan/scan",
+    "pages/player/result/result"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "真人CS场地管理",
+    "navigationBarBackgroundColor": "#1a1a2e",
+    "backgroundColor": "#0f0f1a"
+  },
+  "tabBar": {
+    "color": "#8a8a9a",
+    "selectedColor": "#00d4aa",
+    "backgroundColor": "#1a1a2e",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/admin/dashboard/dashboard",
+        "text": "场地端",
+        "iconPath": "images/tab-admin.png",
+        "selectedIconPath": "images/tab-admin-active.png"
+      },
+      {
+        "pagePath": "pages/player/lobby/lobby",
+        "text": "玩家端",
+        "iconPath": "images/tab-player.png",
+        "selectedIconPath": "images/tab-player-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "cloud": true
+}

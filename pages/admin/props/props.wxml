@@ -1,0 +1,198 @@
+<!--
+  道具管理页
+  ============
+  管理炸弹二维码和复活点二维码（生成、查看、配置、状态管理）
+-->
+<view class="container">
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'bomb' ? 'active' : ''}}"
+          bindtap="switchTab" data-tab="bomb">
+      <text>💣 炸弹二维码</text>
+    </view>
+    <view class="tab-item {{activeTab === 'revive' ? 'active' : ''}}"
+          bindtap="switchTab" data-tab="revive">
+      <text>🔄 复活点二维码</text>
+    </view>
+  </view>
+
+  <!-- ==================== 炸弹二维码面板 ==================== -->
+  <view wx:if="{{activeTab === 'bomb'}}">
+    <!-- 当前状态 -->
+    <view class="card">
+      <view class="card-header flex-between">
+        <text>炸弹状态</text>
+        <view class="badge badge-{{bombStatusBadge.type}}">{{bombStatusBadge.text}}</view>
+      </view>
+
+      <view wx:if="{{bombConfig}}">
+        <view class="info-row flex-between">
+          <text class="text-muted">二维码ID</text>
+          <text class="text-sm">{{bombConfig.qr_code_id}}</text>
+        </view>
+        <view class="info-row flex-between">
+          <text class="text-muted">安放读条</text>
+          <text>{{bombConfig.plant_seconds}}秒</text>
+        </view>
+        <view class="info-row flex-between">
+          <text class="text-muted">炸弹倒计时</text>
+          <text>{{bombConfig.bomb_timer_seconds}}秒</text>
+        </view>
+        <view class="info-row flex-between">
+          <text class="text-muted">拆除读条</text>
+          <text>{{bombConfig.defuse_seconds}}秒</text>
+        </view>
+      </view>
+
+      <!-- 二维码展示 -->
+      <view class="qr-section" wx:if="{{bombConfig}}">
+        <qr-display content="{{bombQRContent}}" label="炸弹二维码" />
+      </view>
+
+      <view class="empty-hint text-center" wx:if="{{!bombConfig}}">
+        <text class="text-muted">尚未创建炸弹二维码</text>
+      </view>
+    </view>
+
+    <!-- 配置/编辑 -->
+    <view class="card">
+      <view class="card-header">{{bombConfig ? '修改配置' : '生成炸弹二维码'}}</view>
+
+      <view class="input-group">
+        <text class="input-label">安放读条时长（1-30秒）</text>
+        <input class="input-field" type="number" value="{{bombForm.plant_seconds}}"
+               bindinput="onBombFormChange" data-key="plant_seconds"/>
+      </view>
+
+      <view class="input-group">
+        <text class="input-label">炸弹倒计时（10-600秒）</text>
+        <input class="input-field" type="number" value="{{bombForm.bomb_timer_seconds}}"
+               bindinput="onBombFormChange" data-key="bomb_timer_seconds"/>
+      </view>
+
+      <view class="input-group">
+        <text class="input-label">拆除读条时长（1-30秒）</text>
+        <input class="input-field" type="number" value="{{bombForm.defuse_seconds}}"
+               bindinput="onBombFormChange" data-key="defuse_seconds"/>
+      </view>
+
+      <view class="error-list" wx:if="{{bombErrors.length > 0}}">
+        <view wx:for="{{bombErrors}}" wx:key="index" class="error-item">
+          <text>⚠️ {{item}}</text>
+        </view>
+      </view>
+
+      <button class="btn btn-primary btn-block mt-20"
+              bindtap="saveBombConfig">
+        {{bombConfig ? '💾 保存修改' : '🎲 生成二维码'}}
+      </button>
+
+      <view class="info-tip mt-20" wx:if="{{!bombConfig}}">
+        <text>💡 生成后打印出来长期使用，每局自动重置状态</text>
+      </view>
+    </view>
+
+    <!-- 手动控制 -->
+    <view class="card" wx:if="{{bombConfig && bombStatus !== 'idle'}}">
+      <view class="card-header">手动控制</view>
+      <button class="btn btn-warning btn-block" bindtap="manualResetBomb">
+        🔄 强制重置炸弹状态
+      </button>
+    </view>
+  </view>
+
+  <!-- ==================== 复活点二维码面板 ==================== -->
+  <view wx:if="{{activeTab === 'revive'}}">
+    <!-- 复活点列表 -->
+    <view class="card">
+      <view class="card-header flex-between">
+        <text>复活点列表</text>
+        <text class="text-sm text-muted">{{revivePoints.length}}个</text>
+      </view>
+
+      <view wx:if="{{revivePoints.length === 0}}" class="empty-hint text-center">
+        <text class="text-muted">暂无复活点，请添加</text>
+      </view>
+
+      <view wx:for="{{revivePoints}}" wx:key="_id" class="revive-card">
+        <view class="flex-between mb-10">
+          <text class="point-label text-bold">{{item.label}}</text>
+          <view class="badge badge-{{item.statusBadge.type}}">{{item.statusBadge.text}}</view>
+        </view>
+
+        <view class="info-row flex-between">
+          <text class="text-muted text-sm">二维码ID</text>
+          <text class="text-sm">{{item.qr_code_id}}</text>
+        </view>
+        <view class="info-row flex-between">
+          <text class="text-muted text-sm">冷却时间</text>
+          <text class="text-sm">{{item.cooldown_seconds}}秒</text>
+        </view>
+
+        <view class="qr-mini" wx:if="{{item.qr_code_id}}">
+          <qr-display content="{{item.qrContent}}" label="" size="small" />
+        </view>
+
+        <view class="flex-between mt-10">
+          <button class="btn btn-sm btn-outline" bindtap="editRevivePoint" data-id="{{item._id}}">
+            ✏️ 编辑
+          </button>
+          <button class="btn btn-sm btn-danger" bindtap="deleteRevivePoint" data-id="{{item._id}}">
+            🗑 删除
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 添加复活点 -->
+    <view class="card">
+      <view class="card-header">{{editingRevivePoint ? '编辑复活点' : '添加复活点'}}</view>
+
+      <view class="input-group">
+        <text class="input-label">位置名称</text>
+        <input class="input-field" value="{{reviveForm.label}}"
+               bindinput="onReviveFormChange" data-key="label"
+               placeholder="例如：A区掩体后"/>
+      </view>
+
+      <view class="input-group">
+        <text class="input-label">冷却时间（0-600秒）</text>
+        <input class="input-field" type="number" value="{{reviveForm.cooldown_seconds}}"
+               bindinput="onReviveFormChange" data-key="cooldown_seconds"
+               placeholder="默认30秒"/>
+      </view>
+
+      <view class="error-list" wx:if="{{reviveErrors.length > 0}}">
+        <view wx:for="{{reviveErrors}}" wx:key="index" class="error-item">
+          <text>⚠️ {{item}}</text>
+        </view>
+      </view>
+
+      <view class="flex-row mt-20">
+        <button class="btn btn-primary flex-1 mr-10"
+                bindtap="{{editingRevivePoint ? 'updateRevivePoint' : 'addRevivePoint'}}">
+          {{editingRevivePoint ? '💾 保存修改' : '➕ 生成复活点二维码'}}
+        </button>
+        <button wx:if="{{editingRevivePoint}}"
+                class="btn btn-ghost" bindtap="cancelEditRevivePoint">
+          取消
+        </button>
+      </view>
+    </view>
+
+    <!-- 全局设置 -->
+    <view class="card">
+      <view class="card-header">全局复活设置</view>
+
+      <view class="input-group">
+        <text class="input-label">复活后无敌时间（秒）</text>
+        <input class="input-field" type="number" value="{{reviveInvincibleSeconds}}"
+               bindinput="onInvincibleChange" placeholder="默认0秒"/>
+      </view>
+
+      <button class="btn btn-outline btn-block mt-20" bindtap="resetAllRevivePoints">
+        🔄 重置所有复活点状态
+      </button>
+    </view>
+  </view>
+</view>

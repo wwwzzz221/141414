@@ -1,0 +1,100 @@
+<!--
+  玩家对战主界面
+  ================
+  实时显示：计分板、个人状态、炸弹倒计时（爆破模式）、复活次数（复活模式）
+  快捷操作：扫码入口、击杀确认
+-->
+<view class="container">
+  <!-- 顶部状态栏 -->
+  <view class="top-bar flex-between">
+    <view class="flex-row">
+      <view class="badge badge-{{gameStatusBadge.type}}">{{gameStatusBadge.text}}</view>
+      <text class="ml-10 text-sm text-muted">{{game.modeLabel}}</text>
+    </view>
+    <view wx:if="{{game.mode === 'deathmatch' && gameTimer > 0}}">
+      <countdown seconds="{{gameTimer}}" type="game" />
+    </view>
+  </view>
+
+  <!-- 炸弹倒计时（爆破模式） -->
+  <view class="bomb-alert" wx:if="{{game.mode === 'bomb' && bombStatus === 'planted'}}">
+    <view class="bomb-alert-inner flex-between">
+      <text class="bomb-alert-text">💣 炸弹已安放！</text>
+      <countdown seconds="{{bombTimer}}" type="bomb" />
+    </view>
+  </view>
+
+  <view class="bomb-alert safe" wx:if="{{game.mode === 'bomb' && bombStatus === 'defused'}}">
+    <view class="bomb-alert-inner">
+      <text class="bomb-alert-text">✅ 炸弹已拆除</text>
+    </view>
+  </view>
+
+  <view class="bomb-alert danger" wx:if="{{game.mode === 'bomb' && bombStatus === 'exploded'}}">
+    <view class="bomb-alert-inner">
+      <text class="bomb-alert-text">💥 炸弹已爆炸！</text>
+    </view>
+  </view>
+
+  <!-- 计分板 -->
+  <scoreboard game="{{game}}" players="{{players}}" />
+
+  <!-- 个人状态卡 -->
+  <view class="card">
+    <view class="card-header flex-between">
+      <text>🔫 我的状态</text>
+      <view class="badge badge-{{myStatusBadge.type}}">{{myStatusBadge.text}}</view>
+    </view>
+    <view class="my-stats">
+      <view class="my-stat">
+        <text class="my-stat-num">{{myStats.kills}}</text>
+        <text class="my-stat-label">击杀</text>
+      </view>
+      <view class="my-stat">
+        <text class="my-stat-num">{{myStats.deaths}}</text>
+        <text class="my-stat-label">死亡</text>
+      </view>
+      <view class="my-stat">
+        <text class="my-stat-num text-primary">{{myStats.score}}</text>
+        <text class="my-stat-label">积分</text>
+      </view>
+      <view class="my-stat" wx:if="{{game.mode === 'revive'}}">
+        <text class="my-stat-num text-warning">{{myStats.revivesLeft}}</text>
+        <text class="my-stat-label">可复活</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <button wx:if="{{game.mode !== 'deathmatch'}}"
+            class="btn btn-primary btn-block btn-lg"
+            bindtap="goScan">
+      📷 扫码操作
+    </button>
+    <button class="btn btn-outline btn-block mt-20"
+            bindtap="confirmKill">
+      ☠️ 确认击杀
+    </button>
+  </view>
+
+  <!-- 玩家列表 -->
+  <view class="card">
+    <view class="card-header flex-between">
+      <text>👥 玩家</text>
+      <text class="text-sm text-muted">{{players.length}}人</text>
+    </view>
+    <view wx:for="{{players}}" wx:key="_id" class="player-row flex-between">
+      <view class="flex-row">
+        <text class="{{item.team === 'red' ? 'text-danger' : 'text-info'}} mr-10">
+          {{item.team === 'red' ? '🔴' : '🔵'}}
+        </text>
+        <view>
+          <text class="player-name">{{item.nickName || '玩家'}}</text>
+          <view class="badge badge-{{item.statusBadge.type}} ml-10">{{item.statusBadge.text}}</view>
+        </view>
+      </view>
+      <text class="text-sm text-muted">{{item.kills}}杀 · {{item.score}}分</text>
+    </view>
+  </view>
+</view>

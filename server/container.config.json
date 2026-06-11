@@ -1,0 +1,20 @@
+{
+  "name": "express-hmve",
+  "description": "真人CS场地管理系统后端服务",
+  "containerPort": 80,
+  "envParams": {
+    "MYSQL_HOST": "172.17.0.14",
+    "MYSQL_PORT": "3306",
+    "MYSQL_USER": "dab",
+    "MYSQL_PASSWORD": "Wasqnise123",
+    "MYSQL_DATABASE": "battle-d5gk02luyffd78b30",
+    "WX_APPID": "wxadae0ab08cd8814a",
+    "WX_SECRET": "2bc28e57cd3ffa1e12cf5498a8452fb0"
+  },
+  "cpu": 1,
+  "mem": 2,
+  "minNum": 0,
+  "maxNum": 5,
+  "policyType": "cpu",
+  "policyThreshold": 60
+}

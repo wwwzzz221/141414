@@ -1,0 +1,84 @@
+/**
+ * 道具管理页样式
+ */
+
+.tab-bar {
+  display: flex;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  margin-bottom: 30rpx;
+  overflow: hidden;
+  border: 1rpx solid var(--border-color);
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx;
+  font-size: 28rpx;
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+
+.tab-item.active {
+  background: var(--primary);
+  color: #0f0f1a;
+  font-weight: bold;
+}
+
+/* 信息行 */
+.info-row {
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid rgba(255,255,255,0.03);
+}
+
+/* 二维码区域 */
+.qr-section {
+  display: flex;
+  justify-content: center;
+  margin: 30rpx 0;
+}
+
+.qr-mini {
+  display: flex;
+  justify-content: center;
+  margin: 16rpx 0;
+}
+
+/* 复活点卡片 */
+.revive-card {
+  background: var(--bg-input);
+  border-radius: var(--radius);
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid var(--border-color);
+}
+
+/* 提示 */
+.info-tip {
+  background: rgba(0, 212, 170, 0.08);
+  border-radius: var(--radius);
+  padding: 16rpx;
+}
+
+.info-tip text {
+  font-size: 24rpx;
+  color: var(--primary);
+}
+
+/* 错误 */
+.error-list {
+  margin-top: 16rpx;
+}
+
+.error-item {
+  background: rgba(231, 76, 60, 0.1);
+  border-radius: 8rpx;
+  padding: 12rpx 16rpx;
+  margin-bottom: 8rpx;
+}
+
+.error-item text {
+  font-size: 24rpx;
+  color: var(--danger);
+}

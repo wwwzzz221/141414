@@ -1,0 +1,47 @@
+/**
+ * 对战主界面样式
+ */
+.top-bar { margin-bottom: 20rpx; }
+
+.bomb-alert {
+  background: rgba(231, 76, 60, 0.15);
+  border: 2rpx solid var(--danger);
+  border-radius: var(--radius);
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  animation: pulse 1s infinite;
+}
+.bomb-alert.safe {
+  background: rgba(0, 212, 170, 0.1);
+  border-color: var(--primary);
+  animation: none;
+}
+.bomb-alert.danger {
+  background: rgba(231, 76, 60, 0.2);
+  border-color: #e74c3c;
+  animation: none;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.bomb-alert-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bomb-alert-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+}
+.my-stats { display: flex; }
+.my-stat { flex: 1; text-align: center; }
+.my-stat-num { font-size: 44rpx; font-weight: bold; display: block; }
+.my-stat-num.text-primary { color: var(--primary); }
+.my-stat-num.text-warning { color: var(--warning); }
+.my-stat-label { font-size: 22rpx; color: var(--text-muted); }
+.quick-actions { margin: 30rpx 0; }
+.player-row { padding: 18rpx 0; border-bottom: 1rpx solid rgba(255,255,255,0.03); }
+.player-row:last-child { border-bottom: none; }
+.player-name { font-size: 26rpx; color: var(--text-primary); }

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "team-select": "/components/team-select/team-select"
+  },
+  "navigationBarTitleText": "对战大厅"
+}

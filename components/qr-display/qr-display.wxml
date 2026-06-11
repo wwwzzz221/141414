@@ -1,0 +1,24 @@
+<!--
+  二维码展示组件（Canvas 本地生成）
+  ================================
+  属性：
+    content: 二维码内容（JSON字符串）
+    label: 标签文本
+    size: 'normal' | 'small'
+-->
+<view class="qr-display {{size}}">
+  <view class="qr-canvas">
+    <canvas wx:if="{{content}}"
+            type="2d"
+            id="qrCanvas"
+            class="qr-canvas-el"
+            style="width:{{canvasSize}}px;height:{{canvasSize}}px">
+    </canvas>
+    <view wx:else class="qr-placeholder">
+      <text class="qr-placeholder-icon">📱</text>
+      <text class="qr-placeholder-text">请先生成二维码</text>
+    </view>
+  </view>
+  <text class="qr-label" wx:if="{{label}}">{{label}}</text>
+  <text class="qr-id" wx:if="{{content}}">{{qrIdText}}</text>
+</view>

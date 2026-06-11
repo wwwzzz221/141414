@@ -1,0 +1,133 @@
+<!--
+  创建游戏页面
+  ==============
+  选择模式 → 配置参数 → 创建游戏
+-->
+<view class="container">
+  <!-- 模式选择 -->
+  <view class="card">
+    <view class="card-header">选择游戏模式</view>
+    <view class="mode-grid">
+      <view class="mode-card {{selectedMode === 'bomb' ? 'active' : ''}}"
+            bindtap="selectMode" data-mode="bomb">
+        <text class="mode-icon">💣</text>
+        <text class="mode-name">爆破模式</text>
+        <text class="mode-desc">攻方安弹 · 守方拆除</text>
+      </view>
+      <view class="mode-card {{selectedMode === 'revive' ? 'active' : ''}}"
+            bindtap="selectMode" data-mode="revive">
+        <text class="mode-icon">🔄</text>
+        <text class="mode-name">可复活团队</text>
+        <text class="mode-desc">限次复活 · 歼灭决胜</text>
+      </view>
+      <view class="mode-card {{selectedMode === 'deathmatch' ? 'active' : ''}}"
+            bindtap="selectMode" data-mode="deathmatch">
+        <text class="mode-icon">⚔️</text>
+        <text class="mode-name">团队死斗</text>
+        <text class="mode-desc">击杀计分 · 先到先胜</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 爆破模式配置 -->
+  <view class="card" wx:if="{{selectedMode === 'bomb'}}">
+    <view class="card-header">💣 爆破配置</view>
+
+    <view class="input-group">
+      <text class="input-label">安放读条时长（1-30秒）</text>
+      <input class="input-field" type="number" value="{{config.plant_seconds}}"
+             bindinput="onConfigChange" data-key="plant_seconds" placeholder="默认5秒"/>
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">炸弹倒计时（10-300秒）</text>
+      <input class="input-field" type="number" value="{{config.bomb_timer_seconds}}"
+             bindinput="onConfigChange" data-key="bomb_timer_seconds" placeholder="默认30秒"/>
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">拆除读条时长（1-30秒）</text>
+      <input class="input-field" type="number" value="{{config.defuse_seconds}}"
+             bindinput="onConfigChange" data-key="defuse_seconds" placeholder="默认8秒"/>
+    </view>
+
+    <view class="info-tip">
+      <text>💡 系统使用已打印的炸弹二维码，新一局自动重置状态</text>
+    </view>
+  </view>
+
+  <!-- 复活模式配置 -->
+  <view class="card" wx:if="{{selectedMode === 'revive'}}">
+    <view class="card-header">🔄 复活配置</view>
+
+    <view class="input-group">
+      <text class="input-label">每队总复活次数（0-100）</text>
+      <input class="input-field" type="number" value="{{config.team_total_revives}}"
+             bindinput="onConfigChange" data-key="team_total_revives" placeholder="默认10次"/>
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">每人最大复活次数（0-20）</text>
+      <input class="input-field" type="number" value="{{config.per_player_revives}}"
+             bindinput="onConfigChange" data-key="per_player_revives" placeholder="默认3次"/>
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">复活点冷却时间（0-300秒）</text>
+      <input class="input-field" type="number" value="{{config.cooldown_seconds}}"
+             bindinput="onConfigChange" data-key="cooldown_seconds" placeholder="默认30秒"/>
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">复活后无敌时间（秒）</text>
+      <input class="input-field" type="number" value="{{config.invincible_seconds}}"
+             bindinput="onConfigChange" data-key="invincible_seconds" placeholder="默认0秒"/>
+    </view>
+
+    <view class="info-tip">
+      <text>💡 复活点使用已张贴的二维码，新一局自动重置为可用状态</text>
+    </view>
+  </view>
+
+  <!-- 团队死斗配置 -->
+  <view class="card" wx:if="{{selectedMode === 'deathmatch'}}">
+    <view class="card-header">⚔️ 死斗配置</view>
+
+    <view class="input-group">
+      <text class="input-label">击杀目标数（5-500）</text>
+      <input class="input-field" type="number" value="{{config.kill_target}}"
+             bindinput="onConfigChange" data-key="kill_target" placeholder="默认50杀"/>
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">时间限制（60-3600秒）</text>
+      <input class="input-field" type="number" value="{{config.time_limit_seconds}}"
+             bindinput="onConfigChange" data-key="time_limit_seconds" placeholder="默认600秒(10分钟)"/>
+    </view>
+
+    <view class="switch-group flex-between">
+      <text class="input-label">启用复活</text>
+      <switch checked="{{config.respawn_enabled}}" bindchange="onSwitchChange" data-key="respawn_enabled"/>
+    </view>
+
+    <view class="input-group" wx:if="{{config.respawn_enabled}}">
+      <text class="input-label">复活等待时间（秒）</text>
+      <input class="input-field" type="number" value="{{config.respawn_seconds}}"
+             bindinput="onConfigChange" data-key="respawn_seconds" placeholder="默认5秒"/>
+    </view>
+  </view>
+
+  <!-- 校验错误 -->
+  <view class="error-list" wx:if="{{validationErrors.length > 0}}">
+    <view wx:for="{{validationErrors}}" wx:key="index" class="error-item">
+      <text>⚠️ {{item}}</text>
+    </view>
+  </view>
+
+  <!-- 创建按钮 -->
+  <view class="create-section" wx:if="{{selectedMode}}">
+    <button class="btn btn-primary btn-lg btn-block" bindtap="createGame">
+      创建{{modeLabel}}
+    </button>
+  </view>
+</view>

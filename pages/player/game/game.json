@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "countdown": "/components/countdown/countdown",
+    "scoreboard": "/components/scoreboard/scoreboard"
+  },
+  "navigationBarTitleText": "对战中"
+}

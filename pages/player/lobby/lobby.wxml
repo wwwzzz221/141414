@@ -1,0 +1,111 @@
+<!--
+  玩家对战大厅
+  ==============
+  查看进行中的游戏 → 选择红/蓝方 → 加入游戏
+-->
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-bar flex-between">
+    <view class="flex-row">
+      <image class="avatar-sm" src="{{userInfo.avatarUrl}}" mode="aspectFill" wx:if="{{userInfo}}" />
+      <text class="nickname ml-10">{{userInfo.nickName || '玩家'}}</text>
+    </view>
+    <view class="badge badge-info">玩家</view>
+  </view>
+
+  <!-- 进行中的游戏列表 -->
+  <view class="card">
+    <view class="card-header flex-between">
+      <text>🎮 可加入的游戏</text>
+      <button class="btn btn-sm btn-outline" bindtap="refreshGames">🔄 刷新</button>
+    </view>
+
+    <view wx:if="{{games.length === 0}}" class="empty-state">
+      <text class="empty-icon">🎯</text>
+      <text class="empty-text">暂无可加入的游戏</text>
+      <text class="empty-hint">请联系场地管理员创建游戏</text>
+    </view>
+
+    <view wx:for="{{games}}" wx:key="_id" class="game-card"
+          bindtap="showJoinModal" data-game="{{item}}">
+      <view class="game-card-top">
+        <view class="badge badge-{{item.statusBadge.type}}">{{item.statusBadge.text}}</view>
+        <text class="game-mode ml-10">{{item.modeLabel}}</text>
+      </view>
+
+      <view class="game-card-mid flex-between mt-10">
+        <text class="text-sm text-muted">
+          🔴 {{item.playerCount.red}}人 · 🔵 {{item.playerCount.blue}}人
+        </text>
+        <text class="text-sm text-muted">
+          {{item.teamScores}}
+        </text>
+      </view>
+
+      <!-- 复活模式显示剩余次数 -->
+      <view wx:if="{{item.mode === 'revive'}}" class="mt-10">
+        <text class="text-sm text-muted">
+          🔴 剩余复活: {{item.reviveRemaining.red}}次 · 🔵 剩余复活: {{item.reviveRemaining.blue}}次
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加入游戏弹窗 -->
+  <view class="modal-mask" wx:if="{{showJoinModal}}" bindtap="hideJoinModal">
+    <view class="modal-content" catchtap>
+      <view class="modal-header flex-between">
+        <text class="text-lg text-bold">加入游戏</text>
+        <text class="text-muted" bindtap="hideJoinModal">✕</text>
+      </view>
+
+      <view class="modal-body">
+        <text class="game-mode-label">{{selectedGame.modeLabel}}</text>
+        <view class="divider"></view>
+
+        <text class="section-title">选择队伍</text>
+        <team-select
+          teamRed="{{selectedGame.playerCount.red}}"
+          teamBlue="{{selectedGame.playerCount.blue}}"
+          selectedTeam="{{joiningTeam}}"
+          bind:select="onTeamSelect" />
+      </view>
+
+      <view class="modal-footer">
+        <button class="btn btn-primary btn-block btn-lg"
+                bindtap="joinGame"
+                disabled="{{!joiningTeam}}">
+          ⚡ 加入{{joiningTeam === 'red' ? '红方' : joiningTeam === 'blue' ? '蓝方' : ''}}
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的战绩 -->
+  <view class="card">
+    <view class="card-header">📊 我的战绩</view>
+
+    <view wx:if="{{!myStats}}" class="empty-hint">
+      <text class="text-muted">暂无游戏记录</text>
+    </view>
+
+    <view wx:if="{{myStats}}" class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-num text-primary">{{myStats.totalGames || 0}}</text>
+        <text class="stat-label">总场次</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num text-success">{{myStats.wins || 0}}</text>
+        <text class="stat-label">胜利</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num text-danger">{{myStats.kills || 0}}</text>
+        <text class="stat-label">总击杀</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num text-warning">{{myStats.totalScore || 0}}</text>
+        <text class="stat-label">总积分</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,14 @@
+<!--
+  倒计时组件
+  ============
+  属性：
+    seconds: 剩余秒数
+    type: 'bomb' | 'game' | 'ready' | 'cooldown' | 'default'
+    showLabel: 是否显示标签
+-->
+<view class="countdown-wrapper">
+  <view class="countdown {{typeClass}} {{urgent ? 'urgent' : ''}}">
+    <text class="countdown-time">{{displayTime}}</text>
+    <text class="countdown-label" wx:if="{{showLabel}}">{{typeLabel}}</text>
+  </view>
+</view>

@@ -1,0 +1,56 @@
+/**
+ * 倒计时组件样式
+ */
+.countdown-wrapper {
+  display: inline-flex;
+}
+.countdown {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  background: rgba(0,0,0,0.3);
+}
+.countdown.bomb {
+  background: rgba(231, 76, 60, 0.15);
+  border: 2rpx solid var(--danger);
+  padding: 12rpx 24rpx;
+}
+.countdown.game {
+  background: rgba(52, 152, 219, 0.1);
+  border: 1rpx solid var(--info);
+}
+.countdown.ready {
+  background: rgba(243, 156, 18, 0.1);
+  border: 1rpx solid var(--warning);
+}
+.countdown.cooldown {
+  background: rgba(155, 89, 182, 0.1);
+  border: 1rpx solid #9b59b6;
+}
+.countdown.urgent {
+  animation: blink 0.5s infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.countdown-time {
+  font-size: 28rpx;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+  color: var(--text-primary);
+}
+.countdown.bomb .countdown-time {
+  font-size: 36rpx;
+  color: #fff;
+}
+.countdown.ready .countdown-time {
+  font-size: 48rpx;
+  color: var(--warning);
+}
+.countdown-label {
+  font-size: 22rpx;
+  color: var(--text-muted);
+}

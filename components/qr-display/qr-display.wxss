@@ -1,0 +1,63 @@
+/**
+ * 二维码展示组件样式
+ */
+.qr-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+}
+.qr-display.small {
+  padding: 16rpx;
+  max-width: 220rpx;
+}
+.qr-canvas {
+  width: 320rpx;
+  height: 320rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 8rpx;
+}
+.qr-display.small .qr-canvas {
+  width: 160rpx;
+  height: 160rpx;
+}
+.qr-canvas-el {
+  width: 300px;
+  height: 300px;
+}
+.qr-display.small .qr-canvas-el {
+  width: 150px;
+  height: 150px;
+}
+.qr-placeholder {
+  text-align: center;
+  padding: 20rpx;
+}
+.qr-placeholder-icon {
+  font-size: 64rpx;
+  display: block;
+  margin-bottom: 12rpx;
+}
+.qr-placeholder-text {
+  font-size: 24rpx;
+  color: #999;
+}
+.qr-label {
+  margin-top: 16rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+.qr-id {
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: #aaa;
+  font-family: monospace;
+  word-break: break-all;
+  text-align: center;
+}

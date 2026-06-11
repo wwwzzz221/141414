@@ -1,0 +1,46 @@
+<!--
+  计分板组件
+  ============
+  属性：
+    game: 游戏数据 { score: { red, blue }, kills: { red, blue }, playerCount: { red, blue } }
+    players: 玩家列表（可选，显示详细信息）
+    mini: 是否紧凑模式
+-->
+<view class="scoreboard {{mini ? 'mini' : ''}}">
+  <view class="sb-teams">
+    <!-- 红方 -->
+    <view class="sb-team red {{game.winner === 'red' ? 'winner' : ''}}">
+      <view class="sb-team-header">
+        <text class="sb-team-name">🔴 红方</text>
+        <text class="sb-team-count">{{game.playerCount.red || 0}}人</text>
+      </view>
+      <view class="sb-team-score">{{game.score.red || 0}}</view>
+      <view class="sb-team-kills" wx:if="{{showKills}}">
+        <text class="text-sm text-muted">击杀: {{game.kills.red || 0}}</text>
+      </view>
+    </view>
+
+    <!-- VS分隔 -->
+    <view class="sb-vs">
+      <text class="sb-vs-text">VS</text>
+    </view>
+
+    <!-- 蓝方 -->
+    <view class="sb-team blue {{game.winner === 'blue' ? 'winner' : ''}}">
+      <view class="sb-team-header">
+        <text class="sb-team-name">🔵 蓝方</text>
+        <text class="sb-team-count">{{game.playerCount.blue || 0}}人</text>
+      </view>
+      <view class="sb-team-score">{{game.score.blue || 0}}</view>
+      <view class="sb-team-kills" wx:if="{{showKills}}">
+        <text class="text-sm text-muted">击杀: {{game.kills.blue || 0}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 进度条 -->
+  <view class="sb-bar">
+    <view class="sb-bar-red" style="width: {{redPercent}}%"></view>
+    <view class="sb-bar-blue" style="width: {{bluePercent}}%"></view>
+  </view>
+</view>

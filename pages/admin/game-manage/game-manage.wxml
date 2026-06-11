@@ -1,0 +1,150 @@
+<!--
+  游戏管理页（场地端核心）
+  ==========================
+  实时监控游戏状态、控制游戏流程、查看计分板
+-->
+<view class="container">
+  <!-- 游戏头部信息 -->
+  <view class="game-header">
+    <view class="flex-between">
+      <view>
+        <text class="game-title">{{game.modeLabel}}</text>
+        <view class="badge badge-{{game.statusBadge.type}} ml-10">{{game.statusBadge.text}}</view>
+      </view>
+      <text class="text-muted text-sm">#{{gameId}}</text>
+    </view>
+  </view>
+
+  <!-- 计分板 -->
+  <scoreboard game="{{game}}" players="{{players}}" />
+
+  <!-- 炸弹状态面板（爆破模式） -->
+  <view class="card" wx:if="{{game.mode === 'bomb'}}">
+    <view class="card-header flex-between">
+      <text>💣 炸弹状态</text>
+      <view class="badge badge-{{bombStatusBadge.type}}">{{bombStatusBadge.text}}</view>
+    </view>
+
+    <!-- 倒计时 -->
+    <view class="bomb-timer" wx:if="{{bombTimer > 0}}">
+      <countdown seconds="{{bombTimer}}" type="{{bombTimerType}}" />
+    </view>
+
+    <!-- 炸弹操作按钮 -->
+    <view class="bomb-actions" wx:if="{{game.status === 'playing'}}">
+      <button class="btn btn-warning btn-block" bindtap="resetBomb"
+              wx:if="{{bombStatus === 'planted' || bombStatus === 'exploded' || bombStatus === 'defused'}}">
+        🔄 强制重置炸弹
+      </button>
+    </view>
+
+    <view class="bomb-info" wx:if="{{bombStatus === 'idle'}}">
+      <text class="text-muted">等待攻方玩家扫描炸弹二维码安放...</text>
+    </view>
+  </view>
+
+  <!-- 复活点状态面板（复活模式） -->
+  <view class="card" wx:if="{{game.mode === 'revive'}}">
+    <view class="card-header flex-between">
+      <text>🔄 复活点状态</text>
+      <text class="text-sm text-muted">剩余: 🔴{{game.reviveRemaining.red}}次 🔵{{game.reviveRemaining.blue}}次</text>
+    </view>
+
+    <view wx:if="{{revivePoints.length === 0}}" class="empty-hint">
+      <text class="text-muted">暂无复活点，请先在道具管理中创建</text>
+    </view>
+
+    <view wx:for="{{revivePoints}}" wx:key="_id" class="revive-point">
+      <view class="flex-between">
+        <view>
+          <text class="point-label">{{item.label}}</text>
+          <text class="text-sm text-muted ml-10">冷却{{item.cooldown_seconds}}秒</text>
+        </view>
+        <view class="badge badge-{{item.statusBadge.type}}">
+          {{item.statusBadge.text}}
+          <text wx:if="{{item.cooldownRemaining > 0}}"> (剩{{item.cooldownRemaining}}秒)</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 游戏控制按钮 -->
+  <view class="game-controls">
+    <!-- 等待中：开始游戏 -->
+    <button wx:if="{{game.status === 'waiting'}}"
+            class="btn btn-primary btn-lg btn-block"
+            bindtap="startGame">
+      ▶️ 开始游戏
+    </button>
+
+    <!-- 准备中 -->
+    <view wx:if="{{game.status === 'ready'}}" class="ready-section">
+      <countdown seconds="{{readyCountdown}}" type="ready" />
+      <button class="btn btn-outline btn-block mt-20" bindtap="cancelStart">
+        取消开始
+      </button>
+    </view>
+
+    <!-- 对战中 -->
+    <view wx:if="{{game.status === 'playing'}}" class="playing-controls">
+      <button class="btn btn-warning btn-block" bindtap="pauseGame">
+        ⏸️ 暂停游戏
+      </button>
+    </view>
+
+    <!-- 已暂停 -->
+    <view wx:if="{{game.status === 'paused'}}" class="paused-controls flex-row">
+      <button class="btn btn-primary flex-1 mr-10" bindtap="resumeGame">
+        ▶️ 恢复
+      </button>
+      <button class="btn btn-danger flex-1 ml-10" bindtap="forceEndGame">
+        ⏹ 强制结束
+      </button>
+    </view>
+
+    <!-- 结束游戏（正常） -->
+    <button wx:if="{{game.status === 'playing'}}"
+            class="btn btn-outline btn-block mt-20"
+            bindtap="endGame">
+      ⏹ 结束游戏
+    </button>
+  </view>
+
+  <!-- 玩家列表 -->
+  <view class="card">
+    <view class="card-header flex-between">
+      <text>👥 玩家列表</text>
+      <text class="text-sm text-muted">{{players.length}}人</text>
+    </view>
+
+    <view wx:if="{{players.length === 0}}" class="empty-hint text-center">
+      <text class="text-muted">等待玩家加入...</text>
+    </view>
+
+    <view wx:for="{{players}}" wx:key="_id" class="player-item flex-between">
+      <view class="flex-row">
+        <text class="player-team {{item.team === 'red' ? 'text-danger' : 'text-info'}}">
+          {{item.team === 'red' ? '🔴' : '🔵'}}
+        </text>
+        <view class="ml-10">
+          <text class="player-name">{{item.nickName || '玩家' + index}}</text>
+          <view class="badge badge-{{item.statusBadge.type}} ml-10">{{item.statusBadge.text}}</view>
+        </view>
+      </view>
+      <view class="flex-row">
+        <text class="text-sm text-muted mr-10">击杀:{{item.kills}}</text>
+        <text class="text-sm text-muted mr-10">死亡:{{item.deaths}}</text>
+        <text class="text-primary text-bold">{{item.score}}分</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 事件日志 -->
+  <view class="card" wx:if="{{events.length > 0}}">
+    <view class="card-header">📜 事件日志</view>
+    <view wx:for="{{events}}" wx:key="_id" class="event-item">
+      <text class="event-time text-muted">{{item.timeText}}</text>
+      <text class="event-desc">{{item.description}}</text>
+    </view>
+  </view>
+</view>

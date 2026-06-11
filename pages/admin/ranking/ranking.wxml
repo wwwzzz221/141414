@@ -1,0 +1,88 @@
+<!--
+  积分排名页
+  ============
+  按模式、总体查看玩家积分排名
+-->
+<view class="container">
+  <!-- 模式筛选 -->
+  <view class="filter-bar">
+    <view class="filter-item {{filterMode === 'all' ? 'active' : ''}}"
+          bindtap="setFilter" data-mode="all">
+      <text>全部</text>
+    </view>
+    <view class="filter-item {{filterMode === 'bomb' ? 'active' : ''}}"
+          bindtap="setFilter" data-mode="bomb">
+      <text>💣 爆破</text>
+    </view>
+    <view class="filter-item {{filterMode === 'revive' ? 'active' : ''}}"
+          bindtap="setFilter" data-mode="revive">
+      <text>🔄 复活</text>
+    </view>
+    <view class="filter-item {{filterMode === 'deathmatch' ? 'active' : ''}}"
+          bindtap="setFilter" data-mode="deathmatch">
+      <text>⚔️ 死斗</text>
+    </view>
+  </view>
+
+  <!-- 前三名 -->
+  <view class="top-three" wx:if="{{rankings.length >= 3}}">
+    <view class="top-item top-2">
+      <text class="top-rank">🥈</text>
+      <text class="top-name">{{rankings[1].nickName || '玩家'}}</text>
+      <text class="top-score">{{rankings[1].totalScore || rankings[1].score || 0}}</text>
+    </view>
+    <view class="top-item top-1">
+      <text class="top-rank">🥇</text>
+      <text class="top-name">{{rankings[0].nickName || '玩家'}}</text>
+      <text class="top-score">{{rankings[0].totalScore || rankings[0].score || 0}}</text>
+    </view>
+    <view class="top-item top-3">
+      <text class="top-rank">🥉</text>
+      <text class="top-name">{{rankings[2].nickName || '玩家'}}</text>
+      <text class="top-score">{{rankings[2].totalScore || rankings[2].score || 0}}</text>
+    </view>
+  </view>
+
+  <!-- 完整排名列表 -->
+  <view class="card">
+    <view class="card-header flex-between">
+      <text>🏆 {{filterModeLabel}}排行榜</text>
+      <text class="text-sm text-muted">{{rankings.length}}人</text>
+    </view>
+
+    <view wx:if="{{rankings.length === 0}}" class="empty-state">
+      <text class="empty-icon">📊</text>
+      <text class="empty-text">暂无排名数据</text>
+    </view>
+
+    <view wx:for="{{rankings}}" wx:key="_id" class="rank-item flex-between">
+      <view class="flex-row">
+        <text class="rank-num {{index < 3 ? 'top' : ''}}">{{index + 1}}</text>
+        <view class="ml-10">
+          <text class="rank-name">{{item.nickName || '玩家' + (index + 1)}}</text>
+          <view class="flex-row mt-10">
+            <text class="text-sm text-muted">
+              胜{{item.wins || 0}} · 负{{item.losses || 0}} · KD{{item.kdRatio || 0}}
+            </text>
+          </view>
+        </view>
+      </view>
+      <view class="text-right">
+        <text class="rank-score text-primary text-bold">{{item.totalScore || item.score || 0}}</text>
+        <text class="text-sm text-muted display-block">分</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 积分规则说明 -->
+  <view class="card">
+    <view class="card-header">📋 积分规则</view>
+    <view class="rule-item"><text>击杀 +10</text></view>
+    <view class="rule-item"><text>死亡 -2</text></view>
+    <view class="rule-item"><text>胜方奖励 +30</text></view>
+    <view class="rule-item"><text>安放炸弹 +15</text></view>
+    <view class="rule-item"><text>拆除炸弹 +20</text></view>
+    <view class="rule-item"><text>复活队友 +8</text></view>
+    <view class="rule-item"><text>连杀奖励 +5~25</text></view>
+  </view>
+</view>

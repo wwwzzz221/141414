@@ -1,0 +1,255 @@
+/**
+ * 真人CS场地管理系统 - 全局样式
+ * ==========================================
+ * 主题：暗色军事风格
+ * 主色：#00d4aa（荧光绿） 背景：#0f0f1a（深蓝黑）
+ */
+
+/* ==================== 基础变量（通过CSS变量模拟） ==================== */
+page {
+  --primary: #00d4aa;
+  --primary-dark: #00a882;
+  --danger: #e74c3c;
+  --warning: #f39c12;
+  --info: #3498db;
+  --bg-dark: #0f0f1a;
+  --bg-card: #1a1a2e;
+  --bg-input: #1e2d4a;
+  --text-primary: #ffffff;
+  --text-secondary: #c0c0d0;
+  --text-muted: #8a8a9a;
+  --border-color: #3a3a6a;
+  --radius: 12rpx;
+
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+/* ==================== 通用布局 ==================== */
+.container {
+  min-height: 100vh;
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/* ==================== 卡片 ==================== */
+.card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid var(--border-color);
+}
+
+.card-header {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: 20rpx;
+}
+
+.card-divider {
+  height: 1rpx;
+  background-color: var(--border-color);
+  margin: 20rpx 0;
+}
+
+/* ==================== 按钮 ==================== */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 40rpx;
+  border-radius: var(--radius);
+  font-size: 30rpx;
+  font-weight: 600;
+  border: none;
+  transition: all 0.2s;
+  letter-spacing: 2rpx;
+}
+
+.btn-primary {
+  background-color: #00d4aa;
+  color: #0f0f1a;
+  box-shadow: 0 4rpx 16rpx rgba(0, 212, 170, 0.25);
+}
+
+.btn-primary:active {
+  background-color: #00a882;
+  transform: scale(0.97);
+}
+
+.btn-danger {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+.btn-warning {
+  background-color: #f39c12;
+  color: #1a1a2e;
+  font-weight: 600;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2rpx solid #00d4aa;
+  color: #00d4aa;
+  font-weight: 500;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #c0c0d0;
+  border: 1rpx solid #3a3a6a;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-sm {
+  padding: 12rpx 24rpx;
+  font-size: 24rpx;
+}
+
+.btn-lg {
+  padding: 28rpx 60rpx;
+  font-size: 34rpx;
+}
+
+.btn-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ==================== 标签/徽章 ==================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.badge-success {
+  background-color: rgba(0, 212, 170, 0.15);
+  color: var(--primary);
+}
+
+.badge-danger {
+  background-color: rgba(231, 76, 60, 0.15);
+  color: var(--danger);
+}
+
+.badge-warning {
+  background-color: rgba(243, 156, 18, 0.15);
+  color: var(--warning);
+}
+
+.badge-info {
+  background-color: rgba(52, 152, 219, 0.15);
+  color: var(--info);
+}
+
+/* ==================== 文本 ==================== */
+.text-primary { color: var(--primary); }
+.text-danger { color: var(--danger); }
+.text-warning { color: var(--warning); }
+.text-info { color: var(--info); }
+.text-muted { color: var(--text-muted); }
+.text-center { text-align: center; }
+.text-bold { font-weight: bold; }
+.text-sm { font-size: 24rpx; }
+.text-lg { font-size: 36rpx; }
+.text-xl { font-size: 48rpx; }
+.text-xxl { font-size: 64rpx; }
+
+/* ==================== 表单 ==================== */
+.input-group {
+  margin-bottom: 24rpx;
+}
+
+.input-label {
+  display: block;
+  font-size: 26rpx;
+  color: #c0c0d0;
+  margin-bottom: 10rpx;
+  font-weight: 500;
+}
+
+.input-field {
+  width: 100%;
+  padding: 22rpx 24rpx;
+  background-color: #1e2d4a;
+  border: 2rpx solid #3a3a6a;
+  border-radius: var(--radius);
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 500;
+  box-sizing: border-box;
+  caret-color: var(--primary);
+}
+
+.input-field:focus {
+  border-color: var(--primary);
+  background-color: #1a2840;
+  box-shadow: 0 0 0 4rpx rgba(0, 212, 170, 0.1);
+}
+
+/* placeholder 颜色（浅色，保证可见） */
+.input-field::placeholder,
+.input-field::-webkit-input-placeholder {
+  color: #6a6a9a;
+  opacity: 1;
+}
+
+/* ==================== 分隔 ==================== */
+.divider {
+  height: 1rpx;
+  background-color: var(--border-color);
+  margin: 30rpx 0;
+}
+
+/* ==================== 间距工具 ==================== */
+.mt-10 { margin-top: 10rpx; }
+.mt-20 { margin-top: 20rpx; }
+.mt-30 { margin-top: 30rpx; }
+.mb-10 { margin-bottom: 10rpx; }
+.mb-20 { margin-bottom: 20rpx; }
+.mb-30 { margin-bottom: 30rpx; }
+.ml-10 { margin-left: 10rpx; }
+.mr-10 { margin-right: 10rpx; }
+.p-20 { padding: 20rpx; }
+.p-30 { padding: 30rpx; }

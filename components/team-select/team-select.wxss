@@ -1,0 +1,56 @@
+/**
+ * 队伍选择组件样式
+ */
+.team-select {
+  display: flex;
+  gap: 20rpx;
+}
+.team-option {
+  flex: 1;
+  background: var(--bg-input);
+  border: 2rpx solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 30rpx 20rpx;
+  text-align: center;
+  position: relative;
+  transition: all 0.2s;
+}
+.team-option.selected {
+  border-color: var(--primary);
+  background: rgba(0, 212, 170, 0.05);
+}
+.team-option.red.selected {
+  border-color: #e74c3c;
+  background: rgba(231, 76, 60, 0.08);
+}
+.team-option.blue.selected {
+  border-color: #3498db;
+  background: rgba(52, 152, 219, 0.08);
+}
+.team-option-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  margin-bottom: 12rpx;
+}
+.team-option-icon { font-size: 48rpx; }
+.team-option-name { font-size: 30rpx; font-weight: bold; color: var(--text-primary); }
+.team-option-count { font-size: 24rpx; color: var(--text-muted); }
+.team-option-check {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 20rpx;
+  background: var(--primary);
+  color: #0f0f1a;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+.team-option.red .team-option-check { background: #e74c3c; color: #fff; }
+.team-option.blue .team-option-check { background: #3498db; color: #fff; }

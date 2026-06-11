@@ -1,0 +1,125 @@
+/**
+ * 排名页样式
+ */
+
+/* 筛选 */
+.filter-bar {
+  display: flex;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  margin-bottom: 30rpx;
+  padding: 8rpx;
+  border: 1rpx solid var(--border-color);
+}
+
+.filter-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 8rpx;
+  font-size: 24rpx;
+  color: var(--text-muted);
+  border-radius: var(--radius);
+}
+
+.filter-item.active {
+  background: var(--primary);
+  color: #0f0f1a;
+  font-weight: bold;
+}
+
+/* 前三 */
+.top-three {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+  padding: 40rpx 0;
+}
+
+.top-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1rpx solid var(--border-color);
+}
+
+.top-1 {
+  order: 2;
+  padding: 50rpx 30rpx;
+  border-color: #f1c40f;
+}
+
+.top-2 { order: 1; }
+.top-3 { order: 3; }
+
+.top-rank {
+  font-size: 48rpx;
+}
+
+.top-name {
+  font-size: 26rpx;
+  color: var(--text-primary);
+  margin-top: 8rpx;
+}
+
+.top-score {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--primary);
+  margin-top: 4rpx;
+}
+
+/* 排名列表 */
+.rank-item {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.rank-item:last-child {
+  border-bottom: none;
+}
+
+.rank-num {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 25rpx;
+  background: var(--bg-input);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: var(--text-muted);
+}
+
+.rank-num.top {
+  background: rgba(0, 212, 170, 0.15);
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.rank-name {
+  font-size: 28rpx;
+  color: var(--text-primary);
+}
+
+.rank-score {
+  font-size: 34rpx;
+}
+
+.display-block {
+  display: block;
+}
+
+/* 规则 */
+.rule-item {
+  padding: 10rpx 0;
+}
+
+.rule-item text {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,63 @@
+/**
+ * 计分板样式
+ */
+.scoreboard {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid var(--border-color);
+}
+.scoreboard.mini { padding: 16rpx; }
+
+.sb-teams {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sb-team {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+  border-radius: var(--radius);
+}
+.sb-team.winner {
+  background: rgba(0, 212, 170, 0.08);
+}
+.sb-team-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 12rpx;
+}
+.sb-team-name { font-size: 28rpx; font-weight: bold; }
+.sb-team.red .sb-team-name { color: #e74c3c; }
+.sb-team.blue .sb-team-name { color: #3498db; }
+.sb-team-count { font-size: 22rpx; color: var(--text-muted); }
+.sb-team-score { font-size: 64rpx; font-weight: bold; }
+.sb-team.red .sb-team-score { color: #e74c3c; }
+.sb-team.blue .sb-team-score { color: #3498db; }
+.sb-team-kills { margin-top: 8rpx; }
+
+.sb-vs { padding: 0 20rpx; }
+.sb-vs-text { font-size: 28rpx; color: var(--text-muted); font-weight: bold; }
+
+/* 进度条 */
+.sb-bar {
+  display: flex;
+  height: 8rpx;
+  border-radius: 4rpx;
+  overflow: hidden;
+  margin-top: 20rpx;
+  background: var(--bg-input);
+}
+.sb-bar-red {
+  background: linear-gradient(90deg, #c0392b, #e74c3c);
+  transition: width 0.3s;
+}
+.sb-bar-blue {
+  background: linear-gradient(90deg, #2980b9, #3498db);
+  transition: width 0.3s;
+}

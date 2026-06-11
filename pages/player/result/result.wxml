@@ -1,0 +1,96 @@
+<!--
+  游戏结算页
+  ============
+  显示胜方/负方、队伍总积分、个人战绩、积分变动
+-->
+<view class="container">
+  <!-- 结果横幅 -->
+  <view class="result-banner {{winnerClass}}">
+    <text class="result-icon">{{winnerIcon}}</text>
+    <text class="result-title">{{resultTitle}}</text>
+    <text class="result-subtitle">{{resultSubtitle}}</text>
+  </view>
+
+  <!-- 队伍总比分 -->
+  <view class="score-final">
+    <view class="team-final red">
+      <text class="team-name">🔴 红方</text>
+      <text class="team-score">{{game.score.red || 0}}</text>
+    </view>
+    <view class="vs-divider">
+      <text class="vs-text">VS</text>
+    </view>
+    <view class="team-final blue">
+      <text class="team-name">🔵 蓝方</text>
+      <text class="team-score">{{game.score.blue || 0}}</text>
+    </view>
+  </view>
+
+  <!-- 个人战绩 -->
+  <view class="card">
+    <view class="card-header">📊 个人战绩</view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{myStats.kills}}</text>
+        <text class="stat-label">击杀</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{myStats.deaths}}</text>
+        <text class="stat-label">死亡</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value text-primary">{{myStats.score}}</text>
+        <text class="stat-label">本局积分</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value {{scoreChange >= 0 ? 'text-success' : 'text-danger'}}">
+          {{scoreChange >= 0 ? '+' : ''}}{{scoreChange}}
+        </text>
+        <text class="stat-label">积分变动</text>
+      </view>
+    </view>
+
+    <!-- KD比 -->
+    <view class="kd-bar flex-between mt-20">
+      <text class="text-muted">K/D 比率</text>
+      <text class="text-bold text-lg">{{kdRatio}}</text>
+    </view>
+  </view>
+
+  <!-- 事件摘要 -->
+  <view class="card" wx:if="{{events.length > 0}}">
+    <view class="card-header">📜 本局关键事件</view>
+    <view wx:for="{{events}}" wx:key="_id" class="event-summary">
+      <text class="event-icon">{{item.icon}}</text>
+      <text class="event-text">{{item.description}}</text>
+    </view>
+  </view>
+
+  <!-- 奖励明细 -->
+  <view class="card">
+    <view class="card-header">💰 积分明细</view>
+    <view class="score-breakdown">
+      <view wx:for="{{scoreBreakdown}}" wx:key="label" class="breakdown-row flex-between">
+        <text class="text-muted">{{item.label}}</text>
+        <text class="{{item.value >= 0 ? 'text-success' : 'text-danger'}}">
+          {{item.value >= 0 ? '+' : ''}}{{item.value}}
+        </text>
+      </view>
+      <view class="divider"></view>
+      <view class="breakdown-row flex-between">
+        <text class="text-bold">合计</text>
+        <text class="text-bold text-primary">{{scoreChange >= 0 ? '+' : ''}}{{scoreChange}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="result-actions">
+    <button class="btn btn-primary btn-block btn-lg" bindtap="backToLobby">
+      🏠 返回大厅
+    </button>
+    <button class="btn btn-outline btn-block mt-20" open-type="share">
+      📤 分享战绩
+    </button>
+  </view>
+</view>
