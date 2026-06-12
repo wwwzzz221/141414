@@ -5,7 +5,7 @@
  * 通过 wx.cloud.callContainer() 调用 Express 后端
  *
  * 环境信息:
- *   域名: https://express-hmve-269065-8-1442300168.sh.run.tcloudbase.com
+ *   域名: https://express-hmve-269274-8-1442300168.sh.run.tcloudbase.com
  *   环境ID: prod-d9glbup11c05b19bd
  *   服务名: express-hmve
  *
