@@ -6,14 +6,13 @@
  *
  * 环境信息:
  *   域名: https://express-hmve-269274-8-1442300168.sh.run.tcloudbase.com
- *   环境ID: prod-d9glbup11c05b19bd
+ *   环境ID: battle-d5gk02luyffd78b30
  *   服务名: express-hmve
  *
  * 离线模式:
- *   后端未部署时自动降级，返回空数据不阻塞界面
+ *   后端冷启动时自动重试，不会永久锁死
  */
 
-// 设为 true 可强制跳过所有云调用（开发/演示用）
 let offlineMode = false
 
 /**
@@ -32,51 +31,50 @@ function isOffline() {
 
 /**
  * 通用 API 请求
- * 后端不可达时自动降级返回 null
+ * 后端冷启动可能 8-12 秒，超时设 15 秒
+ * 不再永久锁死离线模式，每次请求独立重试
  */
 async function apiRequest(path, { method = 'GET', data = null } = {}) {
-  // 已进入离线模式，直接返回空
-  if (offlineMode) {
-    console.log(`[Cloud:离线] ${method} ${path} → null`)
-    return null
-  }
-
   try {
-    // 同时启动请求和超时竞速
     const res = await new Promise((resolve, reject) => {
-      const timer = setTimeout(() => {
+      const timer = setTimeout(function () {
         reject(new Error('TIMEOUT'))
-      }, 4000)
+      }, 15000)
 
       wx.cloud.callContainer({
         config: { env: 'battle-d5gk02luyffd78b30' },
-        path,
+        path: path,
         header: {
           'X-WX-SERVICE': 'express-hmve',
           'Content-Type': 'application/json'
         },
-        method,
-        data
-      }).then(res => {
+        method: method,
+        data: data
+      }).then(function (res) {
         clearTimeout(timer)
         resolve(res)
-      }).catch(err => {
+      }).catch(function (err) {
         clearTimeout(timer)
         reject(err)
       })
     })
 
-    const result = res.data
+    var result = res.data
     if (result && result.error) {
       throw new Error(result.error)
     }
+    // 成功后清除离线标志
+    if (offlineMode) {
+      offlineMode = false
+      console.log('[Cloud] 后端已恢复，退出离线模式')
+    }
     return result
   } catch (err) {
-    const errMsg = (err && err.message) || ''
-    if (errMsg === 'TIMEOUT' || errMsg.includes('fail') || errMsg.includes('error')) {
-      enableOfflineMode()
+    var errMsg = (err && err.message) || ''
+    console.warn('[Cloud] ' + method + ' ' + path + ' 失败: ' + errMsg)
+    if (errMsg === 'TIMEOUT') {
+      console.warn('[Cloud] 提示: 服务冷启动中，请重试')
     }
-    console.warn(`[Cloud] ${method} ${path} → 离线（${errMsg}）`)
     return null
   }
 }
@@ -84,11 +82,11 @@ async function apiRequest(path, { method = 'GET', data = null } = {}) {
 /**
  * 快捷方法
  */
-const api = {
-  get: (path) => apiRequest(path, { method: 'GET' }),
-  post: (path, data) => apiRequest(path, { method: 'POST', data }),
-  put: (path, data) => apiRequest(path, { method: 'PUT', data }),
-  delete: (path, data) => apiRequest(path, { method: 'DELETE', data })
+var api = {
+  get: function (path) { return apiRequest(path, { method: 'GET' }) },
+  post: function (path, data) { return apiRequest(path, { method: 'POST', data: data }) },
+  put: function (path, data) { return apiRequest(path, { method: 'PUT', data: data }) },
+  delete: function (path, data) { return apiRequest(path, { method: 'DELETE', data: data }) }
 }
 
-module.exports = { apiRequest, api, isOffline, enableOfflineMode }
+module.exports = { apiRequest: apiRequest, api: api, isOffline: isOffline, enableOfflineMode: enableOfflineMode }

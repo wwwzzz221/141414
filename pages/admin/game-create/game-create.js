@@ -80,14 +80,19 @@ Page({
       })
 
       wx.hideLoading()
-      wx.showToast({ title: '创建成功！', icon: 'success' })
 
-      // 跳转到游戏管理页
-      setTimeout(() => {
-        wx.redirectTo({
-          url: `/pages/admin/game-manage/game-manage?gameId=${result.gameId}`
-        })
-      }, 800)
+      if (result && result.gameId) {
+        wx.showToast({ title: '创建成功！', icon: 'success' })
+
+        // 跳转到游戏管理页
+        setTimeout(function () {
+          wx.redirectTo({
+            url: '/pages/admin/game-manage/game-manage?gameId=' + result.gameId
+          })
+        }, 800)
+      } else {
+        wx.showToast({ title: '后端响应超时，请返回重试', icon: 'none' })
+      }
     } catch (err) {
       wx.hideLoading()
       console.error('创建游戏失败:', err)
